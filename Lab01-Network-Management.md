@@ -85,6 +85,53 @@ The following commands should be common sense on what they do.
 
 # MAKE A PTR RECORD ON AD, FUCK ACTIVE DIRECTORY BILL GATES A BITCH
 
+## Getting SNMP working on windows 
+
+1. Go into add roles and features and add it. AD01 wants SNMP Service and MGMT01 wants SNMP-Tools Remote Administration Feature. 
+
+## Enabling Remote Management on AD01
+
+1. When you click on computer management for ad01 an error pops up, this is due to firewall not being configured. 
+
+2. Start a remote session on ad01 to fix the firewall issue, use this command: 
+
+![image](https://github.com/user-attachments/assets/9a3bc9f8-f346-4dec-97a2-08f912fe1144)
+
+3. Enter the following firewall command to fix it: 
+
+![image](https://github.com/user-attachments/assets/500b006f-a556-4fd6-8eb5-462fec3003b2)
+
+
+## SNMP Service on ad01
+
+1. Go back into computer management and go into services and applications > services > SNMP Service. 
+
+2. Go into properties and set to the following:
+
+![image](https://github.com/user-attachments/assets/4373b9e9-1679-4962-9b93-ea96dc222322)
+
+3. Restart the service 
+
+
+## Capturing packets 
+
+Prerequisite: install tcpdump on web01 `sudo yum install tcpdump`
+
+1. On web01 run tcpdump on port 161 `sudo tcpdump -i any -n -s0 -A udp port 161` . 
+
+-i any: Captures on all interfaces
+
+-n: Don't convert addresses to hostnames
+
+-s0: Capture the entire packet
+
+-A: Print each packet in ASCII format
+
+udp port 161: Filter for UDP traffic on port 161 (SNMP
+
+2. On nmon01 run `snmpwalk -Os -c SYS265 -v2c web01-benjamin system` . 
+
+3. You should see a bunch of stuff pop up on web01 and if you see SYS265 you did it right. 
 
 
 
