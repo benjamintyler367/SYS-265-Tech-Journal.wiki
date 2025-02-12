@@ -23,3 +23,9 @@ I will be installing the Plex media server. I am doing this because I have tried
 6. access your plex server through the web with `http://ipaddr:32400/web/`
 
 7. sign into your plex account and add whatever movies and tv you want. 
+
+# Sources
+
+https://github.com/plexinc/pms-docker
+
+https://www.youtube.com/watch?v=xZrdkBJgDp4&embeds_referring_euri=https%3A%2F%2Fwww.perplexity.ai%2F&embeds_referring_origin=https%3A%2F%2Fwww.perplexity.ai&source_ve_path=Mjg2NjY
