@@ -24,7 +24,16 @@ The lab progresses to using Ansible Galaxy to deploy roles, specifically install
 
 ### Controller Setup
 
+1. to setup users and groups do the following: 
 
+![image](https://github.com/user-attachments/assets/f3022089-5c8d-49ac-8bbe-3ea3e25577c9)
+
+2. we now need to setup networking, ubuntu is a fake operating system so it does not have nmtui installed so we will need to go and setup networking manually. Run `sudo nano /etc/netplan/00-installer-config.yaml` to get into the file to set it up manually. 
+
+3. type in the following configuration, spacing is important because we are doing this without nmtui.
+
+
+4. I do not know how to change my hostname manually on ubuntu, and frankly I do not want to learn. So install nmtui using `sudo apt install network manager` and then change your hostname by running `nmtui` and using the change hostname button. change yoru hostname to controller-benjamin. 
 
 
 
