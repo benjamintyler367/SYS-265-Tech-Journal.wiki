@@ -32,6 +32,8 @@ The lab progresses to using Ansible Galaxy to deploy roles, specifically install
 
 3. type in the following configuration, spacing is important because we are doing this without nmtui.
 
+![image](https://github.com/user-attachments/assets/078cf170-5e35-4f9e-bbf1-4488f96bbadd)
+
 
 4. I do not know how to change my hostname manually on ubuntu, and frankly I do not want to learn. So install nmtui using `sudo apt install network manager` and then change your hostname by running `nmtui` and using the change hostname button. change yoru hostname to controller-benjamin. 
 
