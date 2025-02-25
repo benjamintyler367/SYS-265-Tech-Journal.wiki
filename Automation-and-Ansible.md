@@ -20,25 +20,47 @@ The lab progresses to using Ansible Galaxy to deploy roles, specifically install
 
 3. change the network config to the following in nmtui, that IP is for asible1, for ansible2 set it to the required IP address. 
 
-![image](https://github.com/user-attachments/assets/41856482-b9db-4e91-8591-ed699d9cbf9c)
+![image](https://github.com/user-attachments/assets/080d0fae-7436-4f0f-b29f-aa4d67fab597)
 
 ### Controller Setup
 
-1. to setup users and groups do the following: 
+1. to setup users and groups do the following, do this for your named account and deployer account: 
 
-![image](https://github.com/user-attachments/assets/f3022089-5c8d-49ac-8bbe-3ea3e25577c9)
+![image](https://github.com/user-attachments/assets/882146ab-0baf-4210-9b58-6e516d6ea42e)
 
 2. we now need to setup networking, ubuntu is a fake operating system so it does not have nmtui installed so we will need to go and setup networking manually. Run `sudo nano /etc/netplan/00-installer-config.yaml` to get into the file to set it up manually. 
 
 3. type in the following configuration, spacing is important because we are doing this without nmtui.
 
-![image](https://github.com/user-attachments/assets/078cf170-5e35-4f9e-bbf1-4488f96bbadd)
+![image](https://github.com/user-attachments/assets/3551ffa2-6eae-489f-82e4-55ba4b29c861)
 
+4. change the hostname of the machine: `sudo hostnamectl set-hostname controller-benjamin`
 
-4. I do not know how to change my hostname manually on ubuntu, and frankly I do not want to learn. So install nmtui using `sudo apt install network manager` and then change your hostname by running `nmtui` and using the change hostname button. change yoru hostname to controller-benjamin. 
+5. I added all 3 machines to the forward and reverse lookup zones.
 
+## Install Ansible 
 
+1. sudo apt install ansible sshpass python3-paramiko
 
+2. create the file /etc/sudoers.d/sys265 on all systems and add this to it: 
+
+![image](https://github.com/user-attachments/assets/fe2670db-2d16-4ed0-b81f-6b9bc82d205e)
+
+## password-less login 
+
+1. on controller make sure youre in the deployer account
+
+2. run `ssh-keygen -t rsa -b 4096`
+
+3. run `ssh-copy-id deployer@ansible1`
+
+4. run `ssh-copy-id deployer@ansible2`
+
+5. run `eval $(ssh-agent)`
+
+6. run `ssh-add -t <number_listed_above>`
+
+7. `ssh deployer@ansible1-benjamin`
 
 
 
