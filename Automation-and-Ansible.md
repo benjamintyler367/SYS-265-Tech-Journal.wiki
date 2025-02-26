@@ -88,6 +88,9 @@ The lab progresses to using Ansible Galaxy to deploy roles, specifically install
 
 
 
+## Deliverable 11 wasnt workng even after all the provided fixes heres the fix i used
+
+![image](https://github.com/user-attachments/assets/e3aba6f3-2a8b-4acd-bc37-5ec55bd617aa)
 
 
 
