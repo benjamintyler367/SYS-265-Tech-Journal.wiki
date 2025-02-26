@@ -62,6 +62,30 @@ The lab progresses to using Ansible Galaxy to deploy roles, specifically install
 
 7. `ssh deployer@ansible1-benjamin`
 
+## Getting webmin running
+
+1. edit the inventory.txt file so that ansible2 is in the webmin group. do this by adding [webmin] above ansible2
+
+2. run `ansible-galaxy install semuadmin.webin -p roles/`
+
+3. make the file webmin.yml under roles
+
+4. make it look like this:
+
+![image](https://github.com/user-attachments/assets/989ab670-4916-4e84-815e-15280babb5bc)
+
+5. go into `roles/semuadmin.webmin/tasks/webmin.yml` and change this like to Rocky
+
+![image](https://github.com/user-attachments/assets/f0956931-525d-4cad-8fcc-21e384927fbe)
+
+6. run `ansible-playbook -i inventory.txt roles/webmin.yml`
+
+7. go into your ansible2 box and restart the firewall using the follwoing commands: 
+
+![image](https://github.com/user-attachments/assets/833edcf2-3862-4404-b6b7-4018a850732f)
+
+8. access webmin through the browser. 
+
 
 
 
