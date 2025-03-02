@@ -28,3 +28,32 @@ Finally, the lab emphasizes verification and documentation. Students are require
 
 `Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=benjamin,DC=local" -Recursive -Confirm:$false`
 
+## making the MGMT01 network drive
+
+1. add the file and storage feature to the server. 
+
+2. go into share and add a new share under mgmt01 and name it software. 
+
+3. put the putty msi installer in it
+
+4. I coulnt get it visable under the network tab of file manager but if you just search the file path on wks01 it will simply just work. 
+
+## Deploying putty
+
+1. add the rile group policy management to mgmt01 
+
+2. make a new GPO called Deploy SW
+
+3. edit it 
+
+4. go under this path: 
+
+![image](https://github.com/user-attachments/assets/c2fa7912-4fae-41c1-9807-2334f930b1e5)
+
+5. right click and click new, package
+
+6. type in the file path to the putty msi that is in the network share and add it
+
+7. run `gpupdate /force` on wks01
+
+8. see if putty is installed. 
