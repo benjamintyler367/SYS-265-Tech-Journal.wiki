@@ -10,8 +10,21 @@ Finally, the lab emphasizes verification and documentation. Students are require
 
 ## Prepare an OU, user & workstation
 
-1. 
+1. Make a test out called: Test OU. and drag wks01 and your domain user account into it. 
 
+2. Use the following powershell commands in ad01 to make an new OU, get the objects inside of the test OU into it and then delete the test OU. 
 
+`New-ADOrganizationalUnit -Name 'Software Deploy' -ProtectedFromAccidentalDeletion $FALSE`
 
+`Move-ADobject 'CN=benjamin tyler,OU=Test OU,DC=benjamin,DC=local' -TargetPath 'OU=Software Deploy,DC=benjamin,DC=local'`
+
+`Move-ADobject 'CN=WKS01-BENJAMIN,OU=Test OU,DC=benjamin,DC=local' -TargetPath 'OU=Software Deploy,DC=benjamin,DC=local'`
+
+3. I was dumb and made my Test OU deletion protected so run these 3 commands to disable this. 
+
+`Get-ADOrganizationalUnit -Identity "OU=Test OU,DC=benjamin,DC=local" -Properties ProtectedFromAccidentalDeletion | Select-Object ProtectedFromAccidentalDeletion`
+
+`Set-ADOrganizationalUnit -Identity "OU=Test OU,DC=benjamin,DC=local" -ProtectedFromAccidentalDeletion $false`
+
+`Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=benjamin,DC=local" -Recursive -Confirm:$false`
 
